@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart FIFA 2026 | GenAI Stadium & Tournament Operations</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Leaflet CSS for Maps -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+    
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="logo">
+                <span class="material-icons-round text-gradient">sports_soccer</span>
+                <h2>FIFA <span class="text-gradient">2026</span></h2>
+            </div>
+            <ul class="nav-links">
+                <li class="active" data-page="home">
+                    <span class="material-icons-outlined">home</span>
+                    <span>Home</span>
+                </li>
+                <li data-page="matches">
+                    <span class="material-icons-outlined">calendar_today</span>
+                    <span>Matches</span>
+                </li>
+                <li data-page="navigation">
+                    <span class="material-icons-outlined">map</span>
+                    <span>Navigation</span>
+                </li>
+                <li data-page="dashboard">
+                    <span class="material-icons-outlined">dashboard</span>
+                    <span>Dashboard</span>
+                </li>
+                <li data-page="ticket">
+                    <span class="material-icons-outlined">qr_code_2</span>
+                    <span>Ticket</span>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- Pages -->
+            <div id="page-home" class="page active-page">
+                <header class="page-header">
+                    <h1>Welcome to Smart FIFA 2026</h1>
+                    <p>Your AI-powered guide to the World Cup</p>
+                </header>
+                <div class="hero-card glassmorphism">
+                    <div class="hero-content">
+                        <h2>Experience the Future of Football</h2>
+                        <p>Navigate stadiums, manage crowds, and interact with our intelligent virtual assistant.</p>
+                        <button class="btn-primary" onclick="app.navigateTo('matches')">View Schedule</button>
+                    </div>
+                </div>
+                
+                <h3 class="section-title">Live Updates</h3>
+                <div class="updates-grid" id="home-updates-container">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <div id="page-matches" class="page">
+                <header class="page-header">
+                    <h1>Match Schedule</h1>
+                    <p>Real-time fixtures, dates, and timings</p>
+                </header>
+                <div class="filters">
+                    <input type="text" id="search-matches" placeholder="Search teams, cities..." class="search-input glassmorphism" />
+                </div>
+                <div class="matches-grid" id="matches-container">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <div id="page-navigation" class="page">
+                <header class="page-header">
+                    <h1>Stadium Navigation</h1>
+                    <p>GPS-guided routes and crowd density</p>
+                </header>
+                <div class="map-container glassmorphism" id="stadium-map">
+                    <!-- Leaflet map injects here -->
+                </div>
+                <div class="smart-suggestions">
+                    <div class="suggestion-card">
+                        <span class="material-icons-outlined text-green">directions_walk</span>
+                        <div>
+                            <h4>Gate 4 (North)</h4>
+                            <p>Least crowded entry point right now. 2 min wait.</p>
+                        </div>
+                    </div>
+                    <div class="suggestion-card">
+                        <span class="material-icons-outlined text-blue">restaurant</span>
+                        <div>
+                            <h4>Food Court B</h4>
+                            <p>Nearest to your seat. 15% discount on vegan options.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="page-dashboard" class="page">
+                <header class="page-header">
+                    <h1>Organizer Dashboard</h1>
+                    <p>Real-time operational intelligence</p>
+                </header>
+                <div class="dashboard-grid">
+                    <div class="dash-card glassmorphism">
+                        <h3>Crowd Density</h3>
+                        <canvas id="crowdChart"></canvas>
+                    </div>
+                    <div class="dash-card glassmorphism">
+                        <h3>Ticketing Status</h3>
+                        <canvas id="ticketChart"></canvas>
+                    </div>
+                    <div class="dash-card alerts-card glassmorphism">
+                        <h3>Real-Time Alerts</h3>
+                        <ul id="alerts-list">
+                            <li class="alert warning"><span class="material-icons-outlined">warning</span> High traffic near MetLife Stadium. Route fans to Gate C.</li>
+                            <li class="alert info"><span class="material-icons-outlined">info</span> Water station 4 needs restock.</li>
+                            <li class="alert success"><span class="material-icons-outlined">check_circle</span> Pre-match checks completed for Azteca.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div id="page-ticket" class="page">
+                <header class="page-header">
+                    <h1>Digital Ticket</h1>
+                    <p>Scan to enter</p>
+                </header>
+                <div class="ticket-wrapper">
+                    <div class="digital-ticket glassmorphism">
+                        <div class="ticket-header">
+                            <h3>USA vs MEXICO</h3>
+                            <p>Azteca Stadium</p>
+                        </div>
+                        <div class="ticket-qr">
+                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=FIFA2026-TICKET-VALID" alt="QR Code">
+                        </div>
+                        <div class="ticket-details">
+                            <div class="detail-row"><span>Date:</span> <strong>June 15, 2026</strong></div>
+                            <div class="detail-row"><span>Time:</span> <strong>18:00 Local Time</strong></div>
+                            <div class="detail-row"><span>Gate:</span> <strong>4</strong></div>
+                            <div class="detail-row"><span>Seat:</span> <strong>Block C, Row 12, Seat 45</strong></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+        
+        <!-- Floating AI Assistant -->
+        <div class="ai-assistant" id="ai-chatbot">
+            <button class="ai-toggle-btn" id="ai-toggle">
+                <span class="material-icons-round">smart_toy</span>
+            </button>
+            <div class="chat-window glassmorphism" id="chat-window" style="display: none;">
+                <div class="chat-header">
+                    <div class="ai-info">
+                        <span class="material-icons-round text-gradient">smart_toy</span>
+                        <h4>FIFA AI Guide</h4>
+                    </div>
+                    <button id="ai-close"><span class="material-icons-outlined">close</span></button>
+                </div>
+                <div class="chat-messages" id="chat-messages">
+                    <div class="message ai">
+                        <p>Hi! I'm your AI guide for FIFA 2026. I can help with matches, navigation, food stalls, or translations. Ask me anything!</p>
+                    </div>
+                </div>
+                <div class="chat-input-area">
+                    <button class="voice-btn" id="voice-btn" title="Voice Input"><span class="material-icons-outlined">mic</span></button>
+                    <input type="text" id="chat-input" placeholder="Ask about routes, matches...">
+                    <button class="send-btn" id="send-btn"><span class="material-icons-outlined">send</span></button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="mockData.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

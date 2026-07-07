@@ -63,7 +63,7 @@ const app = {
                     </div>
                     <div class="match-footer">
                         <span class="material-icons-outlined">location_on</span>
-                        <span>${stadium}</span>
+                        <span>${match.stadium}</span>
                     </div>
                     <div class="match-footer" style="margin-top: 5px;">
                         <span class="material-icons-outlined">schedule</span>
@@ -71,8 +71,6 @@ const app = {
                     </div>
                 </div>
             `;
-            // Quick fix for stadium reference error
-            html = html.replace('${stadium}', match.stadium);
         });
         container.innerHTML = html;
 
@@ -238,11 +236,34 @@ const app = {
             messagesContainer.appendChild(typingDiv);
             messagesContainer.scrollTop = messagesContainer.scrollHeight;
 
-            const response = await getMockAiResponse(text);
+            let aiResponseText = "Sorry, I am having trouble connecting to my AI brain right now.";
+            try {
+                const apiKey = "AQ.Ab8RN6IOlRQchgK1Bu2VA2Bb9UkLsCYEASENdqyWjTbh8AY_ew";
+                const apiURL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`;
+                
+                const response = await fetch(apiURL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{
+                            parts: [{
+                                text: `You are an AI assistant for the Smart FIFA 2026 application. You help users with match schedules, navigation, stadium info, and general World Cup questions. Keep your answers concise and helpful. The user asked: ${text}`
+                            }]
+                        }]
+                    })
+                });
+                
+                const data = await response.json();
+                if (data && data.candidates && data.candidates.length > 0) {
+                    aiResponseText = data.candidates[0].content.parts[0].text;
+                }
+            } catch (error) {
+                console.error("Error fetching AI response:", error);
+            }
             
             // Remove typing indicator
             messagesContainer.removeChild(typingDiv);
-            addMessage(response, 'ai');
+            addMessage(aiResponseText, 'ai');
         };
 
         sendBtn.addEventListener('click', handleSend);

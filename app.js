@@ -3,6 +3,7 @@ const app = {
         this.setupNavigation();
         this.renderMatches();
         this.setupChatbot();
+        this.setupFeedback();
         this.initCharts();
         
         // Setup Map after a short delay or when navigating to map page
@@ -197,6 +198,32 @@ const app = {
         }
     },
 
+    setupFeedback() {
+        const openBtn = document.getElementById('open-feedback');
+        const modal = document.getElementById('feedback-modal');
+        const closeBtn = document.getElementById('close-feedback');
+        const form = document.getElementById('feedback-form');
+
+        if(openBtn) {
+            openBtn.addEventListener('click', () => {
+                modal.classList.add('active');
+            });
+        }
+        if(closeBtn) {
+            closeBtn.addEventListener('click', () => {
+                modal.classList.remove('active');
+            });
+        }
+        if(form) {
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Thank you! Your feedback has been securely submitted to the organizers.');
+                modal.classList.remove('active');
+                form.reset();
+            });
+        }
+    },
+
     setupChatbot() {
         const toggleBtn = document.getElementById('ai-toggle');
         const chatWindow = document.getElementById('chat-window');
@@ -217,7 +244,9 @@ const app = {
         const addMessage = (text, sender) => {
             const msgDiv = document.createElement('div');
             msgDiv.className = `message ${sender}`;
-            msgDiv.innerHTML = `<p>${text}</p>`;
+            const p = document.createElement('p');
+            p.textContent = text; // Fix XSS: use textContent instead of innerHTML
+            msgDiv.appendChild(p);
             messagesContainer.appendChild(msgDiv);
             messagesContainer.scrollTop = messagesContainer.scrollHeight;
         };

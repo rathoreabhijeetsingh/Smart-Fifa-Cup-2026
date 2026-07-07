@@ -59,8 +59,13 @@
             <!-- Pages -->
             <div id="page-home" class="page active-page">
                 <header class="page-header">
-                    <h1>Welcome to Smart FIFA 2026</h1>
-                    <p>Your AI-powered guide to the World Cup</p>
+                    <div>
+                        <h1>Welcome to Smart FIFA 2026</h1>
+                        <p>Your AI-powered guide to the World Cup</p>
+                    </div>
+                    <button class="feedback-btn" id="open-feedback">
+                        <span class="material-icons-outlined">feedback</span> Report / Feedback
+                    </button>
                 </header>
                 <div class="hero-card glassmorphism">
                     <div class="hero-content">
@@ -191,7 +196,28 @@
                 </div>
             </div>
         </div>
+    </div>
 
+    <!-- Feedback Modal -->
+    <div class="modal-overlay" id="feedback-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Submit Feedback</h2>
+                <button class="modal-close" id="close-feedback"><span class="material-icons-outlined">close</span></button>
+            </div>
+            <form class="feedback-form" id="feedback-form">
+                <label for="fb-type" style="display: none;">Type</label>
+                <select id="fb-type" required>
+                    <option value="" disabled selected>Select Feedback Type</option>
+                    <option value="bug">Report a Bug / Issue</option>
+                    <option value="safety">Report Safety Concern</option>
+                    <option value="suggestion">General Suggestion</option>
+                </select>
+                <label for="fb-message" style="display: none;">Message</label>
+                <textarea id="fb-message" placeholder="Please describe your issue or suggestion..." required></textarea>
+                <button type="submit" class="btn-primary" style="width: 100%;">Submit Feedback</button>
+            </form>
+        </div>
     </div>
 
     <!-- Scripts -->
